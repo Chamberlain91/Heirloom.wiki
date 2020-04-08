@@ -1,5 +1,3 @@
-# Shaders
-
 Shaders in Heirloom are written in GLSL. They are almost 100% vanilla GLSL but have been extended to support an `#include` directive. A standard include is expected for shaders to work correctly. They are `standard/standard.vert` or `standard/standard.frag`.
 
 *This guide assumes you have some existing GLSL knowledge.*
