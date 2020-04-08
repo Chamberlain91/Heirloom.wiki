@@ -2,9 +2,37 @@ Shaders in Heirloom are written in GLSL. They are almost 100% vanilla GLSL but h
 
 *This guide assumes you have some existing GLSL knowledge.*
 
+## Default Shaders
+
+The default shaders used in Heirloom are the following:
+
+`default.vert`
+
+```glsl
+#include "standard/standard.vert"
+
+vec2 vertexProgram(vec2 position)
+{
+	// simple pass-through
+	return position;
+}
+```
+
+`default.frag`
+
+```glsl
+#include "standard/standard.frag"
+
+vec4 fragmentProgram(vec4 color) 
+{
+	// simple pass-through
+	return color;
+}
+```
+
 ## Example Shader
 
-The following is a simple "invert color" shader. Notice the include to `standard/standard.frag`
+The following is a simple "invert color" shader.
 
 ```glsl
 #include "standard/standard.frag"
@@ -14,6 +42,30 @@ vec4 fragmentProgram(vec4 color)
 	// Invert RGB values
 	return vec4(1.0 - color.rgb, color.a);
 }
+```
+
+Another simple example, a distortion shader. This time uses an image and a time uniform.
+
+```glsl
+#include "standard/standard.frag"
+
+uniform sampler2D uNoiseImage;
+uniform vec4      uNoiseImage_UVRect;
+
+uniform float uTime;
+
+vec4 fragmentProgram(vec4 color) 
+{
+	vec2 offset = atlas(uNoiseImage, uNoiseImage_UVRect, vec2(uTime / 5.0, uTime / 2.0) + frag.uv).xy * 2.0 - 1.0;
+	return atlas(uMainImage, uMainImage_UVRect, frag.uv + offset * 0.05);
+}
+```
+
+**Note:** In the example above, recognize the uniform `uNoiseImage_UVRect`. The `_UVRect` is a necessary part of sampling images in Heirloom as images are automatically packed into a texture atlas. The `_UVRect` uniforms are automatically populated when the sampler uniform is set in the application.
+
+```csharp
+distort.SetUniform("uNoiseImage", myNoiseImage);
+// uNoiseImage_UVRect was automatically set above
 ```
 
 ## Uniforms
@@ -54,29 +106,3 @@ Not all GLSL uniform types are backed by a type within Heirloom. The following d
 #### Arrays
 
 Arrays of the above GLSL type are just the array form of the above. If you have a uniform of `vec4[8]` for a list of 8 colors, you can provide `Color[8]` or `float[32]`.
-
-## Default Shaders
-
-`default.vert`
-
-```glsl
-#include "standard/standard.vert"
-
-vec2 vertexProgram(vec2 position)
-{
-	// simple pass-through
-	return position;
-}
-```
-
-`default.frag`
-
-```glsl
-#include "standard/standard.frag"
-
-vec4 fragmentProgram(vec4 color) 
-{
-	// simple pass-through
-	return color;
-}
-```
