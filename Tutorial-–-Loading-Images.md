@@ -1,6 +1,6 @@
 In this tutorial we will load images and display them.
 
-Ensure you've covered '[Getting Started](Tutorial-–-Getting-Started.md)' before following this guide.
+Ensure you've covered '[Getting Started](Tutorial-–-Getting-Started)' before following this guide.
 
 These tutorials are written assuming that the program is running on `NET Core 3.0`. The libraries themselves are `NET Standard 2.1` compliant. If you don't have .NET Core 3.0 (or newer), then you can [download it here](https://dotnet.microsoft.com/download/dotnet-core/).
 
