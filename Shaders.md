@@ -68,6 +68,14 @@ distort.SetUniform("uNoiseImage", myNoiseImage);
 // uNoiseImage_UVRect was automatically set above
 ```
 
+## Standard Library
+
+### vec4 atlas(sampler2D img, vec4 rect, vec2 uv)
+Samples the texture `img` with atlas encoding rectangle `rect`.
+
+### vec4 luminance(vec3 rgb)
+Computes the luminance (grayscale) value of the input color.
+
 ## Uniforms
 
 Not all GLSL uniform types are backed by a type within Heirloom. The following describes the types that can be used to update a uniform variable.
