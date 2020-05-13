@@ -6,11 +6,11 @@ These tutorials are written assuming that the program is running on `NET Core 3.
 
 To get started, lets create a new C# project. Choose `Console App (.NET Core)`, name it "HelloWorld" and put it somewhere on your computer:
 
-Once created right click the project in the `Solution Explorer` and click on `Manage NuGet Packages... > Browse` and search for `Heirloom`. You should see several projects with the naming pattern of `Heirloom.XYZ` where the `XYZ` part is the project name. I will typically refer to projects like `Heirloom.Math` just as `Math` to be concise.
+Once created right click the project in the `Solution Explorer` and click on `Manage NuGet Packages... > Browse` and search for `Heirloom`. You should see a few projects with the naming pattern of `Heirloom.XYZ` where the `XYZ` part is the project name.
 
-To create any desktop application using `Heirloom` we will need to include `Heirloom.Desktop`. This will automatically include all dependancies that `Heirloom.Desktop` requires. Thus it will also install `Heirloom.Drawing`, `Heirloom.IO` and `Heirloom.Math`.
+To create any desktop application using `Heirloom` we will need to include `Heirloom.Desktop`. This will automatically include all dependancies that `Heirloom.Desktop` requires. Thus it will also bring `Heirloom.Core`, `Heirloom.MiniAudio` and `Heirloom.OpenGLES` with it.
 
-## Command Line
+## Using the CLI
 
 ```sh
 $ mkdir HelloWorld
@@ -22,19 +22,19 @@ $ dotnet new console
 This will create a C# project file in the `HelloWorld/` directory called 
 `HelloWorld.csproj`. It should also create a simple *"Hello World"* example app in `Program.cs`.
 
-To create any desktop application using `Heirloom` we will need to include `Heirloom.Desktop`. This will automatically include all dependancies that `Heirloom.Desktop` requires. Thus it will also install `Heirloom.Drawing`, `Heirloom.IO` and `Heirloom.Math`.
+To create any desktop application using `Heirloom` we will need to include `Heirloom.Desktop`. This will automatically include all dependancies that `Heirloom.Desktop` requires. Thus it will also bring `Heirloom.Core`, `Heirloom.MiniAudio` and `Heirloom.OpenGLES` with it.
 
 ```sh
 $ dotnet add package Heirloom.Desktop
 ```
 
-You may want to use a pre-release version (ie, alpha or beta). If you choose to do this, you'll need to use:
+You may want to use a pre-release version (ie, a beta version). If you choose to do this, you'll need to use something like following:
 
 ```sh
-dotnet add package Heirloom.Desktop --version 0.9.0-alpha
+dotnet add package Heirloom.Desktop --version 1.0.0-beta
 ```
 
-You can find the exact version on [Nuget](https://www.nuget.org/packages?q=Heirloom).
+You can find the exact version numbers to use on [Nuget](https://www.nuget.org/packages?q=Heirloom).
 
 ## Hello World
 
@@ -45,7 +45,7 @@ Now, lets open `Program.cs`. You should see something like this:
 ```cs
 using System;
 
-namespace HelloWorld
+namespace Tutorial
 {
     class Program
     {
@@ -61,10 +61,9 @@ Now change the program to match the following:
 
 ```cs
 using Heirloom.Desktop;
-using Heirloom.Drawing;
-using Heirloom.Math;
+using Heirloom;
 
-namespace HelloWorld
+namespace Tutorial
 {
     internal class Program
     {
@@ -86,10 +85,9 @@ So, let's create a window and clear it with a dark gray color.
 
 ```cs
 using Heirloom.Desktop;
-using Heirloom.Drawing;
-using Heirloom.Math;
+using Heirloom;
 
-namespace HelloWorld
+namespace Tutorial
 {
     internal class Program
     {
@@ -98,10 +96,10 @@ namespace HelloWorld
             Application.Run(() =>
             {
                 // Create a window
-                var window = new Window("Konnichiwa Sekai") { Size = (400, 200) };
+                var window = new Window("Konnichiwa Sekai", (400, 200));
 
-                // Creates a render loop, calls OnDraw each frame.
-                var loop = RenderLoop.Create(window.Graphics, OnDraw);
+                // Creates an update loop, this OnUpdate each iteration.
+                var loop = GameLoop.Create(window.Graphics, OnUpdate);
                 loop.Start(); // Go!
             });
         }
@@ -109,10 +107,10 @@ namespace HelloWorld
 }
 ```
 
-This creates a window (which is visible by default) and additionally sets up a render loop thread. This loop invokes `OnDraw` for each rendered frame. We currently have not defined the behaviour of `OnDraw` so let's do that now.
+This creates a window (which is visible by default) and additionally sets up an update loop. This loop invokes `OnUpdate` for each rendered frame. We currently have not defined the behaviour of `OnUpdate` so let's do that now.
 
 ```cs
-private static void OnDraw(Graphics gfx, float dt)
+private static void OnUpdate(GraphicsContext gfx, float dt)
 {
     gfx.Clear(Color.DarkGray);
 }
